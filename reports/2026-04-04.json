@@ -1,0 +1,69 @@
+{
+  "reportDate": "2026-04-04",
+  "dataDate": "2026-04-02",
+  "focus": "台股操作",
+  "news": [
+    {
+      "title": "美國 3 月非農就業 / 失業率（宏觀核心）",
+      "impact": [
+        "非農強、失業率低 → 殖利率易上、科技股估值承壓；台股電子波動變大",
+        "非農弱、失業率升 → 降息預期升；但也要留意景氣轉弱疑慮"
+      ],
+      "watch": ["10Y 殖利率", "DXY", "Nasdaq", "SOX"]
+    },
+    {
+      "title": "川普政府調整關稅：鋼/鋁/銅衍生品 25%，基礎金屬 50%維持",
+      "impact": [
+        "偏事件驅動：鋼鐵/金屬加工可能被點火，但易一日行情",
+        "成本轉嫁能力與報價走勢是關鍵"
+      ],
+      "watch": ["銅價", "鋼鐵報價", "族群量能"]
+    },
+    {
+      "title": "特斯拉交車不如預期、股價走弱（EV 情緒逆風）",
+      "impact": [
+        "車用/EV 供應鏈短線情緒偏空，避免追高，挑非單一客戶或等止跌。"
+      ],
+      "watch": ["TSLA", "EV 供應鏈強弱分歧"]
+    }
+  ],
+  "plan": [
+    {
+      "scenario": "A：利率下、科技強",
+      "action": "主軸做 AI/半導體強勢股；以「收盤不破關鍵均線」續抱，破了分批退。"
+    },
+    {
+      "scenario": "B：利率上、科技弱",
+      "action": "降風險：減碼高波動電子，轉現金/低波動/高股息或等待轉強再進。"
+    },
+    {
+      "scenario": "C：金屬族群放量，但大盤偏弱",
+      "action": "只做短打，不追；用「收盤跌回前高/20MA」當撤退條件。"
+    }
+  ],
+  "levels": [
+    {"ticker":"2002","name":"中鋼","group":"鋼鐵/原物料","close":19.5,"ma20":19.305,"ma60":19.628333,"platform_high_60":21.6,"platform_low_60":18.45,"breakout":21.816,"invalidation":18.2655},
+    {"ticker":"2027","name":"大成鋼","group":"鋼鐵/原物料","close":38.4,"ma20":37.0375,"ma60":36.953333,"platform_high_60":41.1,"platform_low_60":34.8,"breakout":41.511,"invalidation":34.452},
+    {"ticker":"2031","name":"新光鋼","group":"鋼鐵/原物料","close":40.1,"ma20":39.5375,"ma60":39.081667,"platform_high_60":41.3,"platform_low_60":37.0,"breakout":41.713,"invalidation":36.63},
+    {"ticker":"2014","name":"中鴻","group":"鋼鐵/原物料","close":18.3,"ma20":18.0975,"ma60":17.580833,"platform_high_60":20.9,"platform_low_60":15.4,"breakout":21.109,"invalidation":15.246},
+    {"ticker":"9958","name":"世紀鋼","group":"鋼鐵/原物料","close":103.0,"ma20":122.625,"ma60":130.941667,"platform_high_60":151.0,"platform_low_60":112.0,"breakout":152.51,"invalidation":110.88},
+
+    {"ticker":"1536","name":"和大","group":"金屬/機械（混合）","close":47.95,"ma20":51.565,"ma60":57.103333,"platform_high_60":67.8,"platform_low_60":48.9,"breakout":68.478,"invalidation":48.411},
+    {"ticker":"1560","name":"中砂","group":"金屬/機械（混合）","close":443.0,"ma20":458.75,"ma60":440.575,"platform_high_60":543.0,"platform_low_60":368.5,"breakout":548.43,"invalidation":364.815},
+    {"ticker":"1605","name":"華新","group":"金屬/機械（混合）","close":30.1,"ma20":31.6425,"ma60":35.676667,"platform_high_60":46.5,"platform_low_60":29.55,"breakout":46.965,"invalidation":29.2545},
+    {"ticker":"1301","name":"台塑","group":"金屬/機械（混合）","close":45.9,"ma20":46.8125,"ma60":45.451667,"platform_high_60":54.8,"platform_low_60":37.9,"breakout":55.348,"invalidation":37.521},
+    {"ticker":"1303","name":"南亞","group":"金屬/機械（混合）","close":77.1,"ma20":79.16,"ma60":75.576667,"platform_high_60":96.5,"platform_low_60":55.1,"breakout":97.465,"invalidation":54.549},
+
+    {"ticker":"2330","name":"台積電","group":"AI/半導體","close":1810.0,"ma20":1844.0,"ma60":1796.916667,"platform_high_60":2025.0,"platform_low_60":1495.0,"breakout":2045.25,"invalidation":1480.05},
+    {"ticker":"2317","name":"鴻海","group":"AI/半導體","close":193.0,"ma20":205.0,"ma60":219.841667,"platform_high_60":253.5,"platform_low_60":187.5,"breakout":256.035,"invalidation":185.625},
+    {"ticker":"2382","name":"廣達","group":"AI/半導體","close":284.5,"ma20":285.9,"ma60":283.141667,"platform_high_60":302.0,"platform_low_60":260.5,"breakout":305.02,"invalidation":257.895},
+    {"ticker":"3231","name":"緯創","group":"AI/半導體","close":125.0,"ma20":129.0,"ma60":135.125,"platform_high_60":161.0,"platform_low_60":122.5,"breakout":162.61,"invalidation":121.275},
+    {"ticker":"2376","name":"技嘉","group":"AI/半導體","close":228.0,"ma20":232.925,"ma60":235.25,"platform_high_60":259.0,"platform_low_60":206.5,"breakout":261.59,"invalidation":204.435},
+
+    {"ticker":"2308","name":"台達電","group":"EV/車用（含防守替代）","close":1430.0,"ma20":1417.5,"ma60":1253.85,"platform_high_60":1565.0,"platform_low_60":950.0,"breakout":1580.65,"invalidation":940.5},
+    {"ticker":"3211","name":"順達","group":"EV/車用（含防守替代）","close":332.0,"ma20":323.525,"ma60":312.041667,"platform_high_60":382.0,"platform_low_60":274.0,"breakout":385.82,"invalidation":271.26},
+    {"ticker":"3665","name":"貿聯-KY","group":"EV/車用（含防守替代）","close":1915.0,"ma20":1742.75,"ma60":1527.833333,"platform_high_60":1930.0,"platform_low_60":1245.0,"breakout":1949.3,"invalidation":1232.55},
+    {"ticker":"3005","name":"神基","group":"EV/車用（含防守替代）","close":98.7,"ma20":121.445,"ma60":117.398333,"platform_high_60":139.5,"platform_low_60":96.3,"breakout":140.895,"invalidation":95.337},
+    {"ticker":"1513","name":"中興電","group":"EV/車用（含防守替代）","close":144.0,"ma20":154.475,"ma60":160.058333,"platform_high_60":189.0,"platform_low_60":142.5,"breakout":190.89,"invalidation":141.075}
+  ]
+}
