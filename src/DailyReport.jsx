@@ -93,6 +93,7 @@ export default function DailyReport() {
   const [selectedDate, setSelectedDate] = useState('')
   const [report, setReport] = useState(null)
   const [filter, setFilter] = useState('')
+  const [selectedTicker, setSelectedTicker] = useState('')
   const [status, setStatus] = useState('')
 
   useEffect(() => {
@@ -296,7 +297,11 @@ export default function DailyReport() {
               </thead>
               <tbody>
                 {rows.map(r => (
-                  <tr key={r.ticker}>
+                  <tr
+                    key={r.ticker}
+                    onClick={() => setSelectedTicker(r.ticker)}
+                    style={{ background: selectedTicker === r.ticker ? '#fff7ed' : 'transparent', cursor: 'pointer' }}
+                  >
                     <td style={styles.td}>{r.group}</td>
                     <td style={{ ...styles.td, ...styles.mono, fontWeight: 700 }}>{r.ticker}</td>
                     <td style={styles.td}>{r.name}</td>
@@ -324,7 +329,8 @@ export default function DailyReport() {
           </div>
 
           <div style={styles.hint}>
-            <div><b>解讀提示：</b></div>
+            <div><b>小技巧：</b>點選任一列可高亮，方便追蹤同一檔。</div>
+            <div style={{ marginTop: 6 }}><b>解讀提示：</b></div>
             <ul style={{ margin: '6px 0 0', paddingLeft: 18, lineHeight: 1.6 }}>
               <li>距離突破(%)＝(突破價-收盤)/收盤。數字越小表示越接近「可做」；但仍需搭配量能與大盤情境。</li>
               <li>距離失效(%)＝(收盤-失效價)/失效價。數字越小表示越靠近風控線，需控管部位。</li>
