@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import DailyReport from './DailyReport'
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell,
@@ -207,6 +208,11 @@ function splitCSVLine(line) {
 }
 
 export default function App() {
+  const route = (typeof window !== 'undefined' ? window.location.hash : '') || '#/'
+  if (route.startsWith('#/daily')) {
+    return <DailyReport />
+  }
+
   const [trades, setTrades] = useState([])
   const [pinEnabled, setPinEnabled] = useState(true)
   const [pin, setPin] = useState('')
