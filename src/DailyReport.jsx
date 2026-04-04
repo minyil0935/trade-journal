@@ -170,6 +170,20 @@ export default function DailyReport() {
       </div>
 
       <div className="grid2" style={styles.grid2}>
+        <Card title="市場收盤（US / TW）">
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 10 }}>
+            <div>
+              <div style={{ fontWeight: 700, marginBottom: 6 }}>美股三大指數</div>
+              <IndexTable rows={report?.market?.us || []} />
+            </div>
+            <div>
+              <div style={{ fontWeight: 700, marginBottom: 6 }}>台股</div>
+              <IndexTable rows={report?.market?.tw || []} />
+            </div>
+          </div>
+          <div style={styles.hint}>資料來源：Yahoo Finance chart API（symbol：^GSPC/^DJI/^IXIC/^TWII）。</div>
+        </Card>
+
         <Card title="選擇歷史日報">
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             <select style={styles.select} value={selectedDate} onChange={e => setSelectedDate(e.target.value)}>
@@ -190,6 +204,25 @@ export default function DailyReport() {
             <li>關稅（金屬）→ 鋼鐵/金屬加工事件驅動，但留意題材退潮</li>
           </ol>
           <div style={styles.hint}>操作提醒：本頁的「突破/失效」皆以<strong>收盤價</strong>判定，避免盤中洗出。</div>
+        </Card>
+      </div>
+
+      <div style={{ marginTop: 12 }}>
+        <Card title="盤勢重點摘要（US + TW）">
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 10 }}>
+            <div>
+              <div style={{ fontWeight: 700, marginBottom: 6 }}>美股</div>
+              <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.6 }}>
+                {(report?.summary?.us || []).map((x,i)=>(<li key={i}>{x}</li>))}
+              </ul>
+            </div>
+            <div>
+              <div style={{ fontWeight: 700, marginBottom: 6 }}>台股</div>
+              <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.6 }}>
+                {(report?.summary?.tw || []).map((x,i)=>(<li key={i}>{x}</li>))}
+              </ul>
+            </div>
+          </div>
         </Card>
       </div>
 
@@ -301,6 +334,40 @@ function Card({ title, children }) {
     <div style={styles.card}>
       <div style={styles.cardTitle}>{title}</div>
       {children}
+    </div>
+  )
+}
+
+
+function IndexTable({ rows }) {
+  return (
+    <div style={{ overflowX: 'auto' }}>
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+        <thead>
+          <tr>
+            <th style={styles.th}>指數</th>
+            <th style={styles.th}>日期</th>
+            <th style={styles.th}>收盤</th>
+            <th style={styles.th}>漲跌</th>
+            <th style={styles.th}>漲跌幅</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => {
+            const pos = (r.chg || 0) >= 0
+            const color = pos ? '#166534' : '#991b1b'
+            return (
+              <tr key={r.symbol}>
+                <td style={styles.td}><b>{r.name}</b> <span style={styles.small}>({r.symbol})</span></td>
+                <td style={{ ...styles.td, ...styles.mono }}>{r.date}</td>
+                <td style={styles.td}>{fmt(r.close, 2)}</td>
+                <td style={{ ...styles.td, color }}>{pos ? '+' : ''}{fmt(r.chg, 2)}</td>
+                <td style={{ ...styles.td, color }}>{pos ? '+' : ''}{fmt(r.pct, 2)}%</td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
     </div>
   )
 }
