@@ -229,9 +229,20 @@ export default function DailyReport() {
       <div className="grid3" style={styles.grid3}>
         {(report?.news || []).map((n) => (
           <Card key={n.title} title={n.title}>
-            <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.6 }}>
-              {(n.impact || []).map((x, i) => <li key={i}>{x}</li>)}
-            </ul>
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 10 }}>
+              <div>
+                <div style={{ fontWeight: 700, marginBottom: 6 }}>美股</div>
+                <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.6 }}>
+                  {(n.impact_us || []).map((x, i) => <li key={i}>{x}</li>)}
+                </ul>
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, marginBottom: 6 }}>台股</div>
+                <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.6 }}>
+                  {(n.impact_tw || []).map((x, i) => <li key={i}>{x}</li>)}
+                </ul>
+              </div>
+            </div>
             <div style={{ marginTop: 10 }}>
               <div style={{ ...styles.small, marginBottom: 6 }}>要盯的指標</div>
               <div style={styles.pillRow}>
